@@ -1,158 +1,885 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
-  <script type="module" src="/@vite/client"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share Apps</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mina Tjänster & Portaler</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: #0f172a;
-            color: #f8fafc;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .container {
-            width: 100%;
-            max-width: 900px;
-            background: #1e293b;
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-        }
-        h1 {
-            text-align: center;
-            margin-bottom: 25px;
-            font-size: 26px;
-            color: #38bdf8;
-        }
-        .table-responsive {
-            overflow-x: auto;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-        }
-        th, td {
-            padding: 14px 16px;
-            border-bottom: 1px solid #334155;
-        }
-        th {
-            background-color: #0f172a;
-            color: #94a3b8;
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        tr:hover {
-            background-color: #283548;
-        }
-        .category {
-            font-size: 13px;
-            color: #94a3b8;
-        }
-        .btn {
-            display: inline-block;
-            background-color: #0284c7;
-            color: #ffffff;
-            text-decoration: none;
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: bold;
-            transition: 0.2s ease-in-out;
-        }
-        .btn:hover {
-            background-color: #38bdf8;
-            transform: translateY(-1px);
-        }
-    </style>
+    body {
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .mobile-container {
+      width: 100%;
+      max-width: 430px;
+      background-color: #ffffff;
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      padding-bottom: 70px;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .header {
+      background-color: #007aff;
+      color: #ffffff;
+      padding: 12px 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      height: 36px;
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .header-icons {
+      display: flex;
+      gap: 18px;
+      font-size: 18px;
+    }
+
+    .header-icons i {
+      cursor: pointer;
+    }
+
+    .search-bar-container {
+      display: none;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 4px 10px;
+      width: 100%;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-bar-container.active {
+      display: flex;
+    }
+
+    .search-bar-container input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 15px;
+      color: #202124;
+    }
+
+    .search-bar-container i {
+      color: #5f6368;
+      cursor: pointer;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      justify-content: space-around;
+      position: relative;
+    }
+
+    .tab-item {
+      font-size: 20px;
+      opacity: 0.6;
+      cursor: pointer;
+      padding: 8px 12px 10px;
+      transition: opacity 0.2s, transform 0.1s;
+      border-bottom: 3px solid transparent;
+    }
+
+    .tab-item:active {
+      transform: scale(0.9);
+    }
+
+    .tab-item.active {
+      opacity: 1;
+      border-bottom: 3px solid #ffffff;
+    }
+
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #3c4043;
+      padding: 12px 16px 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: #f8f9fa;
+    }
+
+    .app-list {
+      background: #ffffff;
+    }
+
+    .app-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid #f1f3f4;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .app-item:active {
+      background-color: #f1f3f4;
+    }
+
+    .app-info-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .app-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .app-size {
+      font-size: 13px;
+      color: #5f6368;
+      margin-top: 2px;
+    }
+
+    .item-more {
+      color: #5f6368;
+      font-size: 18px;
+      padding: 8px;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+    }
+
+    .media-card {
+      aspect-ratio: 1;
+      background: #e0e0e0;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      color: #ffffff;
+    }
+
+    .media-card span {
+      position: absolute;
+      bottom: 4px;
+      left: 6px;
+      font-size: 11px;
+      background: rgba(0,0,0,0.6);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 30px 20px;
+      color: #70757a;
+      font-size: 15px;
+    }
+
+    /* Share Sheet Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 50;
+      backdrop-filter: blur(2px);
+    }
+
+    .share-sheet {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border-radius: 24px 24px 0 0;
+      z-index: 60;
+      padding: 20px 16px;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+      animation: slideUp 0.25s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translate(-50%, 100%); }
+      to { transform: translate(-50%, 0); }
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .app-card {
+      background: #f8f9fa;
+      border: 1px solid #e8eaed;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .app-card-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-card-icon {
+      width: 40px;
+      height: 40px;
+      background: #007aff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 20px;
+    }
+
+    .app-card-details h4 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .app-card-details p {
+      font-size: 12px;
+      color: #5f6368;
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px 10px;
+      text-align: center;
+    }
+
+    .target-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .target-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #ffffff;
+    }
+
+    .target-name {
+      font-size: 12px;
+      color: #3c4043;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 70px;
+    }
+
+    /* Custom Toast Notification */
+    .toast-popup {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(32, 33, 36, 0.9);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 500;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .toast-popup.show {
+      opacity: 1;
+    }
+
+    /* Bluetooth Transfer Screen */
+    .bt-transfer-screen {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      background-color: #1a1a1a;
+      z-index: 100;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 16px 30px;
+    }
+
+    .bt-transfer-screen.active {
+      display: flex;
+    }
+
+    .bt-status-bar {
+      background: #ffffff;
+      border-radius: 30px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    .bt-status-bar i {
+      color: #007aff;
+      font-size: 18px;
+    }
+
+    .bt-status-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #111;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bt-alert-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      margin-bottom: 20px;
+    }
+
+    .bt-alert-icon {
+      font-size: 36px;
+      color: #f59e0b;
+      margin-bottom: 12px;
+    }
+
+    .bt-alert-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 8px;
+    }
+
+    .bt-alert-msg {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .bt-alert-btn {
+      width: 100%;
+      background: #007aff;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Bottom Ad Banner */
+    .bottom-ad {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border-top: 1px solid #e0e0e0;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 5;
+    }
+
+    .ad-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ad-btn {
+      background: #4caf50;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>Mina Tjänster & Länkar</h1>
-    <div class="table-responsive">
-        <table>
-            <thead>
-            <tr>
-                <th>Tjänst (الخدمة)</th>
-                <th>Kategori (النوع)</th>
-                <th>Länk (الرابط)</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><strong>Kivra</strong></td>
-                <td class="category">Digital Post</td>
-                <td><a href="https://kivra.se" target="_blank" class="btn">Öppna</a></td>
-            </tr>
-            <tr>
-                <td><strong>Försäkringskassan</strong></td>
-                <td class="category">Socialförsäkring</td>
-                <td><a href="https://forsakringskassan.se" target="_blank" class="btn">Öppna</a></td>
-            </tr>
-            <tr>
-                <td><strong>Arbetsförmedlingen</strong></td>
-                <td class="category">Arbete & Jobb</td>
-                <td><a href="https://arbetsformedlingen.se" target="_blank" class="btn">Öppna</a></td>
-            </tr>
-            <tr>
-                <td><strong>Kommunals A-kassa</strong></td>
-                <td class="category">A-kassa</td>
-                <td><a href="https://www.kommunalsakassa.se" target="_blank" class="btn">Öppna</a></td>
-            </tr>
-            <tr>
-                <td><strong>Skatteverket</strong></td>
-                <td class="category">Skatt & Deklaration</td>
-                <td><a href="https://skatteverket.se" target="_blank" class="btn">Öppna</a></td>
-            </tr>
-            <tr>
-                <td><strong>Malmö Stad</strong></td>
-                <td class="category">Kommun & Tjänster</td>
-                <td><a href="https://malmo.se" target="_blank" class="btn">Öppna</a></td>
-            </tr>
-            <tr>
-                <td><strong>MKB Fastighets AB</strong></td>
-                <td class="category">Boende</td>
-                <td><a href="https://mkbfastighet.se" target="_blank" class="btn">Öppna</a></td>
-            </tr>
-            <tr>
-                <td><strong>E.ON</strong></td>
-                <td class="category">El & Energi</td>
-                <td><a href="https://eon.se" target="_blank" class="btn">Öppna</a></td>
-            </tr>
-            <tr>
-                <td><strong>Bahnhof</strong></td>
-                <td class="category">Bredband & Internet</td>
-                <td><a href="https://bahnhof.se" target="_blank" class="btn">Öppna</a></td>
-            </tr>
-            <tr>
-                <td><strong>Trygg-Hansa</strong></td>
-                <td class="category">Försäkring</td>
-                <td><a href="https://trygghansa.se" target="_blank" class="btn">Öppna</a></td>
-            </tr>
-            <tr>
-                <td><strong>Lycamobile</strong></td>
-                <td class="category">Mobil & Teleoperatör</td>
-                <td><a href="https://lycamobile.se" target="_blank" class="btn">Öppna</a></td>
-            </tr>
-            </tbody>
-        </table>
-    </div>
-</div>
+  <div class="mobile-container">
+    <div class="header">
+      <div class="header-top" id="headerNormal">
+        <span class="header-title" id="mainHeaderTitle">Share Apps</span>
+        <div class="header-icons">
+          <i class="fa-solid fa-magnifying-glass" onclick="toggleSearch(true)"></i>
+          <i class="fa-solid fa-arrow-down-up-across-line" onclick="sortApps()"></i>
+          <i class="fa-solid fa-ellipsis-vertical" onclick="openShareSheet('Share Apps')"></i>
+        </div>
+      </div>
 
+      <div class="search-bar-container" id="headerSearch">
+        <i class="fa-solid fa-arrow-left" onclick="toggleSearch(false)"></i>
+        <input type="text" id="searchInput" placeholder="Search..." onkeyup="filterApps()">
+        <i class="fa-solid fa-xmark" onclick="clearSearch()"></i>
+      </div>
+
+      <div class="tabs">
+        <i class="fa-brands fa-android tab-item active" onclick="switchTab('apps', this)"></i>
+        <i class="fa-solid fa-folder tab-item" onclick="switchTab('files', this)"></i>
+        <i class="fa-solid fa-image tab-item" onclick="switchTab('photos', this)"></i>
+        <i class="fa-solid fa-music tab-item" onclick="switchTab('music', this)"></i>
+        <i class="fa-solid fa-circle-play tab-item" onclick="switchTab('videos', this)"></i>
+      </div>
+    </div>
+
+    <!-- 1. APPS TAB -->
+    <div class="tab-view active" id="tab-apps">
+      <div id="recentlySharedSection">
+        <div class="section-title">Recently Shared</div>
+        <div class="app-list">
+          <div class="app-item" data-name="WebMoney Keeper" onclick="openShareSheet('WebMoney Keeper')">
+            <div class="app-info-wrapper">
+              <div class="app-icon" style="background:#0288d1;"><i class="fa-solid fa-globe"></i></div>
+              <div>
+                <div class="app-name">WebMoney Keeper</div>
+                <div class="app-size">92.1MB</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-ellipsis-vertical item-more"></i>
+          </div>
+
+          <div class="app-item" data-name="All PDF Reader" onclick="openShareSheet('All PDF Reader')">
+            <div class="app-info-wrapper">
+              <div class="app-icon" style="background:#d32f2f;"><i class="fa-solid fa-file-pdf"></i></div>
+              <div>
+                <div class="app-name">All PDF Reader</div>
+                <div class="app-size">52.9MB</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-ellipsis-vertical item-more"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title" id="otherAppsTitle">Other Apps</div>
+      <div class="app-list" id="allAppsList">
+        <div class="app-item" data-name="TikTok" onclick="openShareSheet('TikTok')">
+          <div class="app-info-wrapper">
+            <div class="app-icon" style="background:#000000;"><i class="fa-brands fa-tiktok"></i></div>
+            <div>
+              <div class="app-name">TikTok</div>
+              <div class="app-size">88.4MB</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-ellipsis-vertical item-more"></i>
+        </div>
+
+        <div class="app-item" data-name="WhatsApp" onclick="openShareSheet('WhatsApp')">
+          <div class="app-info-wrapper">
+            <div class="app-icon" style="background:#25d366;"><i class="fa-brands fa-whatsapp"></i></div>
+            <div>
+              <div class="app-name">WhatsApp</div>
+              <div class="app-size">64.2MB</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-ellipsis-vertical item-more"></i>
+        </div>
+
+        <div class="app-item" data-name="Telegram" onclick="openShareSheet('Telegram')">
+          <div class="app-info-wrapper">
+            <div class="app-icon" style="background:#229ed9;"><i class="fa-brands fa-telegram"></i></div>
+            <div>
+              <div class="app-name">Telegram</div>
+              <div class="app-size">72.0MB</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-ellipsis-vertical item-more"></i>
+        </div>
+
+        <div class="app-item" data-name="Copilot" onclick="openShareSheet('Copilot')">
+          <div class="app-info-wrapper">
+            <div class="app-icon" style="background:linear-gradient(135deg, #0078d4, #8764b8);"><i class="fa-solid fa-robot"></i></div>
+            <div>
+              <div class="app-name">Copilot</div>
+              <div class="app-size">281.8MB</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-ellipsis-vertical item-more"></i>
+        </div>
+
+        <div class="app-item" data-name="CapCut" onclick="openShareSheet('CapCut')">
+          <div class="app-info-wrapper">
+            <div class="app-icon" style="background:#111111;"><i class="fa-solid fa-scissors"></i></div>
+            <div>
+              <div class="app-name">CapCut</div>
+              <div class="app-size">110.2MB</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-ellipsis-vertical item-more"></i>
+        </div>
+
+        <div class="app-item" data-name="All Document Reader" onclick="openShareSheet('All Document Reader')">
+          <div class="app-info-wrapper">
+            <div class="app-icon" style="background:#388e3c;"><i class="fa-solid fa-file-lines"></i></div>
+            <div>
+              <div class="app-name">All Document Reader</div>
+              <div class="app-size">37.7MB</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-ellipsis-vertical item-more"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. FILES TAB -->
+    <div class="tab-view" id="tab-files">
+      <div class="section-title">Documents & Zip Archives</div>
+      <div class="app-list">
+        <div class="app-item" data-name="Project_Backup.zip" onclick="openShareSheet('Project_Backup.zip')">
+          <div class="app-info-wrapper">
+            <div class="app-icon" style="background:#ff9800;"><i class="fa-solid fa-file-zipper"></i></div>
+            <div>
+              <div class="app-name">Project_Backup.zip</div>
+              <div class="app-size">142.5MB</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-ellipsis-vertical item-more"></i>
+        </div>
+        <div class="app-item" data-name="Invoice_August_2026.pdf" onclick="openShareSheet('Invoice_August_2026.pdf')">
+          <div class="app-info-wrapper">
+            <div class="app-icon" style="background:#e53935;"><i class="fa-solid fa-file-pdf"></i></div>
+            <div>
+              <div class="app-name">Invoice_August_2026.pdf</div>
+              <div class="app-size">2.4MB</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-ellipsis-vertical item-more"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. PHOTOS TAB -->
+    <div class="tab-view" id="tab-photos">
+      <div class="section-title">Photos</div>
+      <div class="media-grid">
+        <div class="media-card" style="background: linear-gradient(45deg, #1e3c72, #2a5298);" onclick="openShareSheet('Desktop_Setup.jpg')">
+          <i class="fa-solid fa-image" style="font-size:32px;"></i>
+          <span>IMG_01.jpg</span>
+        </div>
+        <div class="media-card" style="background: linear-gradient(45deg, #ff416c, #ff4b2b);" onclick="openShareSheet('Screenshot.png')">
+          <i class="fa-solid fa-image" style="font-size:32px;"></i>
+          <span>IMG_02.png</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. MUSIC TAB -->
+    <div class="tab-view" id="tab-music">
+      <div class="section-title">Audio Tracks</div>
+      <div class="app-list">
+        <div class="app-item" data-name="LoFi_Beat.mp3" onclick="openShareSheet('LoFi_Beat.mp3')">
+          <div class="app-info-wrapper">
+            <div class="app-icon" style="background:#9c27b0;"><i class="fa-solid fa-headphones"></i></div>
+            <div>
+              <div class="app-name">LoFi_Beat.mp3</div>
+              <div class="app-size">6.8MB</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-ellipsis-vertical item-more"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. VIDEOS TAB -->
+    <div class="tab-view" id="tab-videos">
+      <div class="section-title">Videos</div>
+      <div class="media-grid">
+        <div class="media-card" style="background:#263238;" onclick="openShareSheet('Demo_Video.mp4')">
+          <i class="fa-solid fa-play" style="font-size:32px; color:#ff5252;"></i>
+          <span>Demo.mp4</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="no-results" id="noResults">No items found</div>
+
+    <!-- Bluetooth Transfer Screen -->
+    <div class="bt-transfer-screen" id="btTransferScreen">
+      <div class="bt-status-bar">
+        <i class="fa-brands fa-bluetooth-b"></i>
+        <span class="bt-status-text" id="btTransferStatus">Sending file via Bluetooth...</span>
+      </div>
+
+      <div class="bt-alert-card">
+        <div class="bt-alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div class="bt-alert-title">Device didn't accept sharing request</div>
+        <div class="bt-alert-msg">Make sure the receiving device is paired, visible, and ready to accept files using Bluetooth.</div>
+        <button class="bt-alert-btn" onclick="closeBtScreen()">OK</button>
+      </div>
+    </div>
+
+    <!-- Bottom Ad Banner -->
+    <div class="bottom-ad">
+      <div class="ad-left">
+        <div style="font-weight:900; font-size:22px; color:#111;">R</div>
+        <div>
+          <div style="font-size:12px; color:#666;">Revolut</div>
+          <div style="font-size:13px; font-weight:600;">Install App</div>
+        </div>
+      </div>
+      <button class="ad-btn">INSTALL</button>
+    </div>
+  </div>
+
+  <!-- Share Sheet Modal -->
+  <div class="modal-overlay" id="overlay" onclick="closeShareSheet()"></div>
+  <div class="share-sheet" id="shareSheet">
+    <div class="sheet-title">Sharing link</div>
+    
+    <div class="app-card">
+      <div class="app-card-left">
+        <div class="app-card-icon"><i class="fa-solid fa-share-nodes"></i></div>
+        <div class="app-card-details">
+          <h4 id="shareSheetAppName">Share Apps</h4>
+          <p>https://play.google.com/store/apps...</p>
+        </div>
+      </div>
+      <i class="fa-regular fa-copy" style="font-size: 20px; cursor: pointer;" onclick="copyLink()"></i>
+    </div>
+
+    <div class="share-grid">
+      <div class="target-item" onclick="startBluetoothFlow()">
+        <div class="target-circle" style="background: #0082fc;"><i class="fa-brands fa-bluetooth-b"></i></div>
+        <span class="target-name">Bluetooth</span>
+      </div>
+      <div class="target-item" onclick="copyLink()">
+        <div class="target-circle" style="background: #25d366;"><i class="fa-brands fa-whatsapp"></i></div>
+        <span class="target-name">WhatsApp</span>
+      </div>
+      <div class="target-item" onclick="copyLink()">
+        <div class="target-circle" style="background: #229ed9;"><i class="fa-brands fa-telegram"></i></div>
+        <span class="target-name">Telegram</span>
+      </div>
+      <div class="target-item" onclick="copyLink()">
+        <div class="target-circle" style="background: #ea4335;"><i class="fa-solid fa-envelope"></i></div>
+        <span class="target-name">Gmail</span>
+      </div>
+      <div class="target-item" onclick="copyLink()">
+        <div class="target-circle" style="background: #4285f4;"><i class="fa-brands fa-google-drive"></i></div>
+        <span class="target-name">Drive</span>
+      </div>
+      <div class="target-item" onclick="copyLink()">
+        <div class="target-circle" style="background: #1877f2;"><i class="fa-solid fa-share-nodes"></i></div>
+        <span class="target-name">Quick Share</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-popup" id="toastNotification">Link copied to clipboard!</div>
+
+  <script>
+    let currentSelectedApp = "WebMoney Keeper";
+
+    function switchTab(tabName, element) {
+      document.querySelectorAll('.tab-item').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+
+      element.classList.add('active');
+      document.getElementById('tab-' + tabName).classList.add('active');
+
+      const titles = {
+        'apps': 'Share Apps',
+        'files': 'Share Files',
+        'photos': 'Share Photos',
+        'music': 'Share Music',
+        'videos': 'Share Videos'
+      };
+      document.getElementById('mainHeaderTitle').innerText = titles[tabName] || 'Share Apps';
+    }
+
+    function toggleSearch(show) {
+      const normal = document.getElementById('headerNormal');
+      const search = document.getElementById('headerSearch');
+      const input = document.getElementById('searchInput');
+
+      if (show) {
+        normal.style.display = 'none';
+        search.classList.add('active');
+        input.focus();
+      } else {
+        search.classList.remove('active');
+        normal.style.display = 'flex';
+        input.value = '';
+        filterApps();
+      }
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      filterApps();
+      input.focus();
+    }
+
+    function filterApps() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const activeTab = document.querySelector('.tab-view.active');
+      const items = activeTab.querySelectorAll('.app-item, .media-card');
+      let count = 0;
+
+      items.forEach(item => {
+        const name = (item.getAttribute('data-name') || item.innerText).toLowerCase();
+        if (name.includes(query)) {
+          item.style.display = 'flex';
+          count++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      const recentSec = document.getElementById('recentlySharedSection');
+      const otherTitle = document.getElementById('otherAppsTitle');
+      if (recentSec && otherTitle) {
+        recentSec.style.display = query ? 'none' : 'block';
+        otherTitle.style.display = query ? 'none' : 'block';
+      }
+
+      document.getElementById('noResults').style.display = count === 0 ? 'block' : 'none';
+    }
+
+    function openShareSheet(name) {
+      currentSelectedApp = name || 'Share Item';
+      document.getElementById('shareSheetAppName').innerText = currentSelectedApp;
+      document.getElementById('overlay').style.display = 'block';
+      document.getElementById('shareSheet').style.display = 'block';
+    }
+
+    function closeShareSheet() {
+      document.getElementById('overlay').style.display = 'none';
+      document.getElementById('shareSheet').style.display = 'none';
+    }
+
+    function startBluetoothFlow() {
+      closeShareSheet();
+      document.getElementById('btTransferStatus').innerText = `Sending ${currentSelectedApp} via Bluetooth...`;
+      document.getElementById('btTransferScreen').classList.add('active');
+    }
+
+    function closeBtScreen() {
+      document.getElementById('btTransferScreen').classList.remove('active');
+    }
+
+    function copyLink() {
+      navigator.clipboard.writeText(window.location.href);
+      closeShareSheet();
+      
+      const toast = document.getElementById('toastNotification');
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2000);
+    }
+
+    let isAsc = true;
+    function sortApps() {
+      const activeTab = document.querySelector('.tab-view.active');
+      const list = activeTab.querySelector('.app-list') || activeTab.querySelector('.media-grid');
+      if (!list) return;
+
+      const items = Array.from(list.children);
+      items.sort((a, b) => {
+        const nameA = (a.getAttribute('data-name') || a.innerText).toLowerCase();
+        const nameB = (b.getAttribute('data-name') || b.innerText).toLowerCase();
+        return isAsc ? nameA.localeCompare(nameB) : nameB.localeCompare(nameA);
+      });
+      isAsc = !isAsc;
+      items.forEach(item => list.appendChild(item));
+    }
+  </script>
 </body>
 </html>
 
